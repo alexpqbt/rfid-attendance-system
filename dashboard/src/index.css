@@ -1,0 +1,184 @@
+:root {
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #1a1a1a;
+  background: #fafafa;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  padding: 1rem 1.5rem;
+}
+
+h1 {
+  font-size: 1.4rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+a {
+  color: #0b5cad;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  flex-wrap: wrap;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 0.8rem;
+  flex: 1;
+}
+
+.topbar nav a {
+  text-decoration: none;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+}
+
+.topbar nav a.active {
+  background: #e6f0fa;
+  font-weight: 600;
+}
+
+.who {
+  color: #555;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: #fff;
+  margin-top: 0.5rem;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  background: #f0f0f0;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 0.25rem 0.45rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+.toolbar,
+.row-form {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.actions > * + * {
+  margin-left: 0.3rem;
+}
+
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.stack label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.login {
+  max-width: 320px;
+  margin: 4rem auto;
+}
+
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.muted {
+  color: #777;
+}
+
+.error {
+  color: #b00020;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: normal;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #ddd;
+  color: #333;
+  vertical-align: middle;
+}
+
+.badge.ok {
+  background: #d6f5d6;
+  color: #1b6e1b;
+}
+
+.row-absent td {
+  color: #999;
+}
+
+.row-warn td {
+  background: #fff4d6;
+}
+
+.row-error td {
+  background: #fde0e0;
+}
+
+.key-box {
+  border: 2px solid #d9a400;
+  background: #fffbea;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0;
+}
+
+.key-box pre {
+  font-size: 1.05rem;
+  background: #fff;
+  padding: 0.4rem;
+  border: 1px solid #ddd;
+  overflow-x: auto;
+}
