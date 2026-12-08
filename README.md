@@ -430,7 +430,96 @@ Upload the contents of `dashboard\dist\` to a static hosting service (e.g. Netli
 
 To switch back to the local database, set `USE_PRODUCTION 0`, set `DEVICE_KEY` back to `dev-device-key`, and upload again.
 
-## 6. Troubleshooting
+## 6. Hosting on campus (instead of online)
+
+The dashboard is a set of static files (`dashboard\dist\`). The data and logins are in Supabase. You can host either part, or both, on a university server.
+
+| Option | Dashboard | Supabase | Internet needed |
+|---|---|---|---|
+| A. Dashboard on campus | University web server | Supabase cloud | Yes (browsers and readers reach the cloud) |
+| B. Everything on campus | University web server | Self-hosted on a university server | No |
+
+Use **A** if campus internet is reliable and no policy requires data to stay on campus. Use **B** only if student data must stay on campus or internet access is unreliable.
+
+Before starting, ask university IT:
+
+- Is Docker allowed on the server? (Needed for B.)
+- What is the server's fixed IP address or internal DNS name?
+- Is HTTPS required, and can they issue an internal certificate?
+- Which networks (staff, WiFi, reader WiFi) can reach the server? Is traffic between WiFi devices blocked?
+
+### 6.1 Option A: dashboard on campus, Supabase in the cloud
+
+1. Set up the cloud database as in section 5.2.
+2. Build the dashboard as in section 5.3 (production settings point at the cloud project).
+3. Copy the contents of `dashboard\dist\` to the university web server's site folder.
+4. Configure the web server to serve `index.html` for unknown paths, so refreshing a page works:
+
+   | Server | Setting |
+   |---|---|
+   | nginx | `location / { try_files $uri /index.html; }` |
+   | Apache | `FallbackResource /index.html` |
+   | IIS | URL Rewrite rule: requests that are not files or folders → `/index.html` |
+
+5. Supabase dashboard → Authentication → URL Configuration: add the campus address (e.g. `https://attendance.<university domain>`) to **Site URL** and **Redirect URLs**.
+6. Readers need no changes; they still use the cloud settings from section 5.4.
+
+### 6.2 Option B: everything on campus
+
+The local stack from section 3 (`supabase start`) is for development only: it uses fixed demo keys and is not safe to expose. For a campus server, use Supabase's self-hosting setup (Docker Compose). Keep using `supabase start` on your PC for development and tests.
+
+**a. Install Supabase on the server.** Requirements: Linux (or a VM) with Docker, a fixed IP address or DNS name, at least 4 GB RAM. Follow https://supabase.com/docs/guides/self-hosting/docker.
+
+- Change every default password and secret in its `.env` file **before** the first start.
+- Generate the API keys as the guide describes. The public (anon/publishable) key goes in the dashboard and the readers; the service/secret key stays on the server.
+
+**b. Apply the database schema** from your PC (replace the password and server address):
+
+```
+pnpm dlx supabase db push --db-url "postgresql://postgres:<password>@<server>:5432/postgres"
+```
+
+Port 5432 must be reachable from your PC for this step. Ask IT to restrict it to admin machines afterwards.
+
+**c. Create the first admin.** Open the self-hosted Studio (address and login are in the self-hosting `.env`), then follow section 5.2 "Create the first admin".
+
+**d. Dashboard.** In `dashboard\.env.production.local`:
+
+```
+VITE_SUPABASE_URL=<http or https>://<server>:<port>
+VITE_SUPABASE_PUBLISHABLE_KEY=<public key from step a>
+```
+
+Build and copy `dashboard\dist\` to a web server as in option A, steps 3–4. It can run on the same server. Add the dashboard address to the auth Site URL / redirect settings in the self-hosting `.env`.
+
+**e. Readers.** Edit `secrets.h` and choose one:
+
+- **Plain HTTP:** use the development settings; they work with any server, not only your PC.
+  ```c
+  #define USE_PRODUCTION 0
+  #define DEV_SUPABASE_URL "http://<server>:<port>"
+  #define DEV_PUBLISHABLE_KEY "<public key from step a>"
+  #define DEVICE_KEY "<key from the dashboard Devices page>"
+  ```
+- **HTTPS:** use the production settings. The server must listen on port **443** (the firmware assumes 443 for HTTPS). Certificate checking is off, so an internal certificate works.
+  ```c
+  #define USE_PRODUCTION 1
+  #define PROD_SUPABASE_URL "https://<server>"
+  #define PROD_PUBLISHABLE_KEY "<public key from step a>"
+  #define DEVICE_KEY "<key from the dashboard Devices page>"
+  ```
+
+Create the device key on the dashboard's Devices page first (section 5.4 step 2). Upload and check the `RPC:` boot line as in section 3.4 f.
+
+**f. Network.** The readers' WiFi must reach the server's API port. Ask IT to allow it and confirm that the campus WiFi does not isolate wireless devices.
+
+**g. Maintenance.** With option B these are your responsibility (the cloud plan handles them in option A):
+
+- Scheduled database backups (`pg_dump`), stored off the server.
+- Updating the Supabase Docker images.
+- Keeping the server running and restarting it after power loss.
+
+## 7. Troubleshooting
 
 | Symptom | Likely cause / fix |
 |---|---|
