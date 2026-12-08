@@ -1,1 +1,8 @@
 .claude/
+secrets.h
+build/
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.env*.local
+supabase/.temp/
+supabase/.branches/
