@@ -1,5 +1,5 @@
 .claude/
-secrets.h
+/secrets.h
 build/
 dashboard/node_modules/
 dashboard/dist/

@@ -4,9 +4,8 @@
 #include <Wire.h>
 #include <Adafruit_PN532.h>
 
-// Outside the project: <Arduino user dir>/libraries/AttendanceSecrets/attendance_secrets.h
-// (template: secrets.example.h). Resolved by the Arduino library search.
-#include <attendance_secrets.h>
+// Local, git-ignored. Create from the template: copy secrets.example.h secrets.h
+#include "secrets.h"
 #include "src/core/debounce.h"
 #include "src/core/led_pattern.h"
 #include "src/core/tap_request.h"

@@ -1,7 +1,6 @@
 #pragma once
-// Template. Copy outside the project to
-//   D:\Arduino\user\libraries\AttendanceSecrets\attendance_secrets.h
-// and fill in the values there. The sketch includes it as <attendance_secrets.h>.
+// Template. Copy to secrets.h in the sketch folder (git-ignored) and fill in the values:
+//   copy secrets.example.h secrets.h
 
 #define WIFI_SSID "your-ssid"
 #define WIFI_PASS "your-password"
