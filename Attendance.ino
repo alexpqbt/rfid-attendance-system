@@ -18,7 +18,22 @@ void setup() {
   Serial.print((ver >> 16) & 0xFF);
   Serial.print('.');
   Serial.println((ver >> 8) & 0xFF);
+
+  nfc.SAMConfig();
 }
 
 void loop() {
+  uint8_t uid[7];
+  uint8_t uidLength;
+
+  if (nfc.readPassiveTargetID(PN532_MIFARE_ISO14443A, uid, &uidLength)) {
+    Serial.print("UID:");
+    for (uint8_t i = 0; i < uidLength; i++) {
+      Serial.print(' ');
+      if (uid[i] < 0x10) Serial.print('0');
+      Serial.print(uid[i], HEX);
+    }
+    Serial.println();
+    delay(1000);
+  }
 }
