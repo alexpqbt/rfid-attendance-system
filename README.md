@@ -1,4 +1,4 @@
-# IoT Attendance
+# RFID Attendance System
 
 RFID attendance system for class sections. A student taps an ID card on a reader; the reader records the tap in a database; teachers and admins see attendance live in a web dashboard.
 
